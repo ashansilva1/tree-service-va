@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (response.ok) {
-          formNote.textContent = "Thanks! Your message has been sent. I'll get back to you within one business day.";
+          formNote.textContent = "Thanks! Your message has been sent. I'll get back to you as soon as possible.";
           formNote.style.color = 'var(--forest)';
           form.reset();
         } else {
