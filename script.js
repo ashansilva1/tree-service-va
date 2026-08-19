@@ -66,14 +66,39 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Contact form (frontend only, no backend submission)
+  // Contact form — submits to Formspree so submissions arrive by email
   const form = document.getElementById('contactForm');
   const formNote = document.getElementById('formNote');
+  const submitBtn = document.getElementById('submitBtn');
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      formNote.textContent = "Thanks! Your message has been captured. I'll get back to you within one business day.";
-      form.reset();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      formNote.textContent = '';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          formNote.textContent = "Thanks! Your message has been sent. I'll get back to you within one business day.";
+          formNote.style.color = 'var(--forest)';
+          form.reset();
+        } else {
+          formNote.textContent = "Something went wrong sending your message. Please try again or email me directly.";
+          formNote.style.color = '#c0392b';
+        }
+      } catch (err) {
+        formNote.textContent = "Something went wrong sending your message. Please try again or email me directly.";
+        formNote.style.color = '#c0392b';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Let's Talk";
+      }
     });
   }
 
